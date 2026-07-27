@@ -1,13 +1,28 @@
 'use client'
 import { cn } from '@/lib/utils'
-import { AnimatePresence, motion } from 'framer-motion'
-import Link from 'next/link'
 import { useState } from 'react'
-import HoverIcon from '/public/Project/ProjectIsHoverd.svg'
-import { FiSlack } from 'react-icons/fi'
-import { useDataContext } from '@/context/DataProjectContext'
-import Image from 'next/image'
-import BackgroundImage from './BackgroundImage'
+import { motion } from 'framer-motion'
+import { HiOutlineUsers } from 'react-icons/hi'
+import { FiBarChart2, FiExternalLink } from 'react-icons/fi'
+import { IoCarSportSharp } from 'react-icons/io5'
+
+const projectIcons: Record<string, React.ReactNode> = {
+  tikuncrm: <HiOutlineUsers className="text-5xl" />,
+  mindsurve: <FiBarChart2 className="text-5xl" />,
+  hispanoauto: <IoCarSportSharp className="text-5xl" />,
+}
+
+const projectGradients: Record<string, string> = {
+  tikuncrm: 'from-indigo-600 via-indigo-500 to-purple-600',
+  mindsurve: 'from-emerald-500 via-teal-500 to-cyan-600',
+  hispanoauto: 'from-orange-500 via-red-500 to-rose-600',
+}
+
+const projectAccents: Record<string, string> = {
+  tikuncrm: 'group-hover:shadow-indigo-500/40',
+  mindsurve: 'group-hover:shadow-emerald-500/40',
+  hispanoauto: 'group-hover:shadow-orange-500/40',
+}
 
 export const HoverEffect = ({
   items,
@@ -20,86 +35,97 @@ export const HoverEffect = ({
     _id: string
     thumbnail: string
     images: any[]
+    url?: string
   }[]
   className?: string
 }) => {
   let [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
-
-  const { setData } = useDataContext()
-  const handleTouchStart = (index: number) => {
-    // setActiveIndex(index)
-    // Remove active state after touch
-    // setTimeout(() => setActiveIndex(null), 2000)
-  }
 
   return (
-    // <CardGrid/>
     <div
       className={cn(
-        'w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  2xl:grid-cols-4 gap-4 lg:gap-5 md:gap-5 sm:gap-5  flex-wrap',
+        'w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8',
         className
       )}
     >
       {items.map((item, idx) => (
-        <Link
-          onClick={() => {
-            setData(item)
-          }}
-          href={`/project/${item._id}`}
-          key={item?.Link}
-          // className="relative group block p-2 h-full w-full"
+        <motion.a
+          href={item.url || item.Link}
+          target="_blank"
+          rel="noopener noreferrer"
+          key={item._id}
+          className="group relative"
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}
-          onTouchStart={() => handleTouchStart(idx)}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: idx * 0.15 }}
         >
-          {hoveredIndex === idx ? (
-            <Card>
-              <h1 className="text-black font-normal text-center">
-                {item.title}
-              </h1>
-              <FiSlack className="text-white text-center block mx-auto mt-4" />
-              <h1 className="text-white font-bold mt-4 text-center text-3xl">
-                {item.title}
-              </h1>
+          <div
+            className={cn(
+              'relative overflow-hidden rounded-2xl border border-white/10 bg-[#1a1a3e] p-6 h-[380px] flex flex-col justify-between transition-all duration-500 shadow-lg',
+              projectAccents[item._id] || 'group-hover:shadow-purple-500/40',
+              'group-hover:shadow-2xl group-hover:border-white/20 group-hover:-translate-y-2'
+            )}
+          >
+            {/* Gradient orb background */}
+            <div
+              className={cn(
+                'absolute -top-20 -right-20 w-60 h-60 rounded-full opacity-20 blur-3xl transition-all duration-700 group-hover:opacity-40 group-hover:scale-125 bg-gradient-to-br',
+                projectGradients[item._id] || 'from-purple-500 to-pink-500'
+              )}
+            />
 
-              <p className="text-xs text-center mt-10 line-clamp-3">
+            {/* Top section with icon */}
+            <div className="relative z-10">
+              <div
+                className={cn(
+                  'inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br text-white mb-5 shadow-lg transition-transform duration-300 group-hover:scale-110',
+                  projectGradients[item._id] || 'from-purple-500 to-pink-500'
+                )}
+              >
+                {projectIcons[item._id] || (
+                  <HiOutlineUsers className="text-5xl" />
+                )}
+              </div>
+
+              <h3 className="text-white text-2xl font-bold tracking-tight mb-3">
+                {item.title}
+              </h3>
+
+              <p className="text-gray-400 text-sm leading-relaxed line-clamp-3">
                 {item.description}
               </p>
-              <div className="flex justify-center mt-6">
-                <button className="bg-black text-white p-2 rounded-md">
-                  READ MORE
-                </button>
-              </div>
-            </Card>
-          ) : (
-            <BackgroundImage
-              // className='my-4'
-              url={item?.thumbnail ? item?.thumbnail : ''}
-              // className="bg-contain bg-center "
-              // className={`${bg-[url()]}`}
-              // className={` relative overflow-hidden bg-[linear-gradient(to_right,#CBD5E1D9,#768190D9,#1E293BD9)] `}
-            >
-              {/* <Image
-            
-                src={item?.thumbnail ? item?.thumbnail : ""}
-                alt="Background Image"
-                layout="fill"
-                objectFit="cover"
-                quality={100}
-              
-                className="z-[0]    " // Ensure the image is behind the content
-              /> */}
+            </div>
 
-              <div className="h-80 flex flex-col justify-end p-4 w-full">
-                <div className="text-black font-normal text-left">
-                  <CardDescription>{item.description}</CardDescription>
-                  <CardTitle className=" mt-2">{item.title}</CardTitle>
-                </div>
-              </div>
-            </BackgroundImage>
-          )}
-        </Link>
+            {/* Bottom section with button */}
+            <div className="relative z-10 flex items-center justify-between mt-4">
+              <span
+                className={cn(
+                  'inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-medium bg-gradient-to-r transition-all duration-300 group-hover:gap-3 shadow-md',
+                  projectGradients[item._id] || 'from-purple-500 to-pink-500'
+                )}
+              >
+                Visit
+                <FiExternalLink className="text-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+
+              <span className="text-gray-500 text-xs uppercase tracking-widest font-medium">
+                {item._id === 'tikuncrm' && 'CRM'}
+                {item._id === 'mindsurve' && 'Research'}
+                {item._id === 'hispanoauto' && 'Marketing'}
+              </span>
+            </div>
+
+            {/* Subtle grid pattern */}
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+              style={{
+                backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)`,
+                backgroundSize: '24px 24px',
+              }}
+            />
+          </div>
+        </motion.a>
       ))}
     </div>
   )
@@ -108,7 +134,6 @@ export const HoverEffect = ({
 export const Card = ({
   className,
   children,
-  bgImage,
 }: {
   bgImage?: string
   className?: string
@@ -116,46 +141,12 @@ export const Card = ({
 }) => {
   return (
     <div
-      //  className="w-full max-w-[400px] h-[400px] bg-red-500 flex items-center justify-center rounded-lg shadow-md mx-auto"
       className={cn(
-        '  text-white p-4  rounded-md  hover:bg-custom-blue transition-colors duration-300 hover:shadow-lg  cursor-pointer  flex items-center justify-center bg-cover bg-center h-[300px] sm:h-[350px] md:h-[400px] lg:h-[370px] 1366px:h-[370px] 1470px:h-[420px]  2xl:h-[410px]',
+        'text-white p-4 rounded-md hover:bg-custom-blue transition-colors duration-300 hover:shadow-lg cursor-pointer flex items-center justify-center bg-cover bg-center h-[300px] sm:h-[350px] md:h-[400px] lg:h-[370px]',
         className
       )}
     >
-      <div className="">{children}</div>
-    </div>
-  )
-}
-
-export const CardGradient = ({
-  className,
-  children,
-  bgImage,
-}: {
-  bgImage?: string
-  className?: string
-  children: React.ReactNode
-}) => {
-  return (
-    <div
-
-    // className='h-96 w-full'
-    // style={{ backgroundImage: `url(${bgImage})` }}
-    >
-      <div
-        // style={{
-        //   backgroundImage: `url(${bgImage})`, // Dynamic background image
-        // }}
-        // style={{ backgroundImage: `url(${bgImage})` }}
-        className={cn(
-          '  bg-gradient-to-b from-gray-300/85 via-gray-500/85 to-gray-900/85 text-white h-96  w-full rounded-md hover:bg-custom-blue transition-colors  hover:shadow-lg cursor-pointer flex items-center justify-center  bg-cover bg-center   ',
-          className
-        )}
-      >
-        <div className="relative  bg-gradient-to-b from-gray-300/85 via-gray-500/85 to-gray-900/85 w-full h-full rounded-md ">
-          <div className="">{children}</div>
-        </div>
-      </div>
+      <div>{children}</div>
     </div>
   )
 }
@@ -186,7 +177,7 @@ export const CardDescription = ({
   return (
     <p
       className={cn(
-        ' text-white tracking-wide leading-relaxed text-sm  line-clamp-3',
+        'text-white tracking-wide leading-relaxed text-sm line-clamp-3',
         className
       )}
     >
