@@ -251,6 +251,10 @@ export default function Footer() {
             </Link>
             <Link href={'/privacyPolicy'}>
               <span className="hover:text-[#92deed]"> Privacy Policy</span>
+              |
+            </Link>
+            <Link href={'/codeOfConduct'}>
+              <span className="hover:text-[#92deed]"> Code of Conduct</span>
             </Link>
           </p>
         </div>
