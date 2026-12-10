@@ -17,7 +17,9 @@ export default function Page() {
 
         <div className="mx-auto px-4 py-8 md:p-10">
           <section className="mb-8">
-            <h2 className="text-2xl font-medium mb-4">Purpose and scope</h2>
+            <h2 className="text-2xl font-medium mb-4 text-white">
+              Purpose and scope
+            </h2>
             <p className="text-gray-300 mb-4">
               This Code of Conduct sets out the standards Tikun Technologies LLC
               (&quot;Tikun&quot;, &quot;we&quot;) applies to its own operations
@@ -42,7 +44,7 @@ export default function Page() {
               PART ONE · INTEGRITY IN HOW WE WORK
             </h2>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               1. Acting Lawfully and Honestly
             </h3>
             <p className="text-gray-300 mb-3">
@@ -73,7 +75,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               2. Protecting Data and Assets
             </h3>
             <p className="text-gray-300 mb-3">
@@ -105,7 +107,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               3. Quality in What We Deliver
             </h3>
             <p className="text-gray-300 mb-3">
@@ -133,7 +135,7 @@ export default function Page() {
               PART TWO · RESPECT FOR PEOPLE
             </h2>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               4. Clear and Fair Working Terms
             </h3>
             <p className="text-gray-300 mb-3">
@@ -151,7 +153,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">5. Equal Treatment</h3>
+            <h3 className="text-xl font-medium mb-3 text-white">5. Equal Treatment</h3>
             <p className="text-gray-300 mb-3">
               We treat everyone fairly and with dignity.
             </p>
@@ -168,7 +170,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               6. A Respectful Workplace
             </h3>
             <p className="text-gray-300 mb-3">
@@ -185,7 +187,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">7. Freely Chosen Work</h3>
+            <h3 className="text-xl font-medium mb-3 text-white">7. Freely Chosen Work</h3>
             <p className="text-gray-300 mb-3">
               Everyone who works with Tikun chooses to do so. We never use
               forced, bonded, trafficked or prison labour.
@@ -198,7 +200,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               8. Minimum Age Standards
             </h3>
             <p className="text-gray-300 mb-3">
@@ -216,7 +218,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">9. Fair Pay</h3>
+            <h3 className="text-xl font-medium mb-3 text-white">9. Fair Pay</h3>
             <p className="text-gray-300 mb-3">
               We pay people fairly, accurately and on time.
             </p>
@@ -231,7 +233,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               10. Sensible Working Hours
             </h3>
             <p className="text-gray-300 mb-3">
@@ -245,7 +247,7 @@ export default function Page() {
               <li>Workers receive adequate rest periods and time off.</li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">11. Right to Organize</h3>
+            <h3 className="text-xl font-medium mb-3 text-white">11. Right to Organize</h3>
             <p className="text-gray-300 mb-3">
               Workers may join, or choose not to join, trade unions and to
               bargain collectively, without fear of retaliation.
@@ -257,7 +259,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               12. Safe and Healthy Work
             </h3>
             <p className="text-gray-300 mb-3">
@@ -272,7 +274,7 @@ export default function Page() {
               <li>Incidents and near misses are reported and addressed.</li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">13. Speaking Up</h3>
+            <h3 className="text-xl font-medium mb-3 text-white">13. Speaking Up</h3>
             <p className="text-gray-300 mb-3">
               Anyone affected by our work can raise a concern fairly and
               confidentially.
@@ -294,7 +296,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               14. Respect for Land and Property
             </h3>
             <p className="text-gray-300 mb-3">
@@ -314,7 +316,7 @@ export default function Page() {
               PART THREE · CARE FOR THE ENVIRONMENT
             </h2>
 
-            <h3 className="text-xl font-medium mb-3">15. Protecting Nature</h3>
+            <h3 className="text-xl font-medium mb-3 text-white">15. Protecting Nature</h3>
             <p className="text-gray-300 mb-3">
               We aim to run our business in a way that protects natural
               ecosystems and biodiversity.
@@ -329,7 +331,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">
+            <h3 className="text-xl font-medium mb-3 text-white">
               16. Reducing Our Climate Impact
             </h3>
             <p className="text-gray-300 mb-3">
@@ -348,7 +350,7 @@ export default function Page() {
               </li>
             </ul>
 
-            <h3 className="text-xl font-medium mb-3">17. Minimizing Waste</h3>
+            <h3 className="text-xl font-medium mb-3 text-white">17. Minimizing Waste</h3>
             <p className="text-gray-300 mb-3">
               We keep the waste we create to a minimum and aim to send nothing
               to landfill.
@@ -366,7 +368,7 @@ export default function Page() {
           </section>
 
           <section className="mb-6">
-            <h2 className="text-2xl font-medium mb-4">
+            <h2 className="text-2xl font-medium mb-4 text-white">
               Implementation and compliance
             </h2>
             <p className="text-gray-300">
